@@ -1,0 +1,1816 @@
+/* TS+ colors for what it draws into TSS pages. TSS does not expose its theme
+   as CSS variables, so these copy Horizon's light and dark values (dark ones
+   read from snapshots of the real pages) and follow TS+'s dark class, or
+   TSS's own dark theme when TS+ leaves the theme alone. */
+html {
+  --tssp-text: #1d2d3e; --tssp-label: #556b82; --tssp-link: #0064d9; --tssp-line: #e5e5e5;
+  --tssp-pos: #256f3a; --tssp-crit: #b44f00; --tssp-neg: #aa0808; --tssp-card: #ffffff;
+  --tssp-hover: rgba(0, 100, 217, .08);
+  --tssp-font: "72", "72full", Arial, Helvetica, sans-serif;
+}
+html.tssp-dark, html.sapUiTheme-sap_horizon_dark, html.sapUiTheme-sap_horizon_hcb {
+  --tssp-text: #f5f6f7; --tssp-label: #8396a8; --tssp-link: #4db1ff; --tssp-line: #354a5f;
+  --tssp-pos: #5dc122; --tssp-crit: #ffb23b; --tssp-neg: #ff8888; --tssp-card: #1d232a;
+  --tssp-hover: rgba(77, 177, 255, .12);
+}
+
+/* High contrast: SAP's black and white themes, with lines you can see. */
+html.tssp-contrast {
+  --tssp-text: #000000; --tssp-label: #000000; --tssp-link: #000000; --tssp-line: #000000;
+  --tssp-pos: #006362; --tssp-crit: #5c5c00; --tssp-neg: #ab0000; --tssp-card: #ffffff; --tssp-hover: #f7c9a7;
+}
+html.tssp-contrast.tssp-dark {
+  --tssp-text: #ffffff; --tssp-label: #ffffff; --tssp-link: #ffffff; --tssp-line: #ffffff;
+  --tssp-pos: #99cc99; --tssp-crit: #ffab1d; --tssp-neg: #ff5e5e; --tssp-card: #000000; --tssp-hover: #795100;
+}
+
+/*
+ * Page-level tweaks. Every rule is gated by a class TS+ puts on <html>, so
+ * turning a setting off removes its effect immediately.
+ */
+
+/* Clearer keyboard focus (accessibility). */
+/* Only where there is a mouse or keyboard to need it: on phones, TSS moves focus
+   by script after each page loads, and a ring there just looks like a glitch.
+   UI5's invisible focus targets (0px tall title spans) never get one. */
+@media (any-hover: hover) {
+  html.tssp-focus.tssp-keys :focus-visible:not(.sapMInputBaseInner, .sapMSFI, .sapUiPseudoInvisibleText, .sapFDynamicPageTitleFocusSpan, .sapUxAPObjectPageHeaderFocusSpan, [class*="FocusSpan"]) {
+    outline: 3px solid #ffcd00 !important;
+    outline-offset: 2px !important;
+  }
+}
+
+/* TSS moves focus to the page header by script when a page opens, and draws a box
+   around the whole header. It only means something to keyboard users. */
+html.tssp-focus:not(.tssp-keys) .sapFDynamicPageTitleFocus {
+  outline: none !important;
+}
+html.tssp-focus:not(.tssp-keys) .sapFDynamicPageTitleFocus::before {
+  border: 0 !important;
+}
+/* The same box around the section menu on phones, after you pick a section. */
+html.tssp-focus:not(.tssp-keys) .sapUxAPObjectPageNavigation .sapMSltFocused,
+html.tssp-focus:not(.tssp-keys) .sapUxAPObjectPageNavigation .sapMSltFocused::before,
+html.tssp-focus:not(.tssp-keys) .sapUxAPObjectPageNavigation .sapMSltFocused::after {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Computers: some TSS pages sit in an 80rem column with the campus photo down both
+   sides and others fill the window. All of them fill it. */
+@media (min-width: 641px) {
+  html:where(:not([data-tssp-off])) .sapUShellApplicationContainer.sapUShellApplicationContainerLimitedWidth.sapUShellApplicationContainer {
+    width: 100% !important;
+    box-shadow: none !important;
+  }
+  /* My Appointment Times has no side margins of its own: the ones the other pages have. */
+  :where(html:not([data-tssp-off])) [id^="application-YStudent-apptTimes"] .sapMPageHeader .sapMBarPH { padding-inline: 48px !important; }
+  :where(html:not([data-tssp-off])) [id^="application-YStudent-apptTimes"] .sapUiCompFilterBar { padding-inline: 48px !important; box-sizing: border-box; }
+  :where(html:not([data-tssp-off])) [id^="application-YStudent-apptTimes"] .sapFGridList { padding-inline: 32px !important; box-sizing: border-box; }
+  :where(html:not([data-tssp-off])) [id^="application-YStudent-apptTimes"] .sapMPageFooter .sapMTB { padding-inline: 48px !important; }
+  :where(html:not([data-tssp-off])) [id^="application-YStudent-apptTimes"] .sapFGridList .sapUiIcon.sapUiSmallMarginEnd { margin-inline-end: 8px !important; }
+}
+
+/* Computers: a table whose columns do not add up to its width ends in a blank grey
+   column, while headings are cut short. The columns share that space instead. */
+@media (min-width: 641px) {
+  html.tssp-tables .sapMListTbl .sapMListTblDummyCell {
+    width: 0 !important;
+    padding: 0 !important;
+    border-left: 0 !important;
+  }
+  /* Headings that still do not fit take a second line instead of ending in "...". */
+  html.tssp-tables .sapMListTblHeaderCell :is(.sapMLabel, .sapMLabelTextWrapper, .sapMLabelTextWrapper > bdi, .sapMText) {
+    white-space: normal !important;
+    height: auto !important;
+    max-height: none !important;
+    line-height: 1.25 !important;
+    text-align: start !important;
+  }
+}
+
+/* Bigger text: UI5 sizes its controls in rem, so scaling the root scales everything evenly. */
+html.tssp-scaled {
+  font-size: calc(var(--tssp-scale, 100) * 1%) !important;
+}
+
+/* UCSD navy and gold shell bar. */
+html.tssp-triton {
+  --sapShellColor: #182b49;
+  --sapShell_Background: #182b49;
+  --sapShell_TextColor: #ffffff;
+  --sapShell_InteractiveTextColor: #ffffff;
+  --sapBrandColor: #00629b;
+}
+html.tssp-triton .sapUshellShellHead,
+html.tssp-triton .sapUshellShellHeader,
+html.tssp-triton #shell-header,
+html.tssp-triton .sapFShellBar,
+html.tssp-triton .sapUshellShellBar {
+  background: #182b49 !important;
+  border-bottom: 3px solid #ffcd00 !important;
+  box-shadow: none !important;
+}
+html.tssp-triton .sapUshellShellHead *,
+html.tssp-triton .sapFShellBar .sapMTitle,
+html.tssp-triton .sapFShellBar .sapFShellBarTitle,
+html.tssp-triton .sapFShellBar .sapMBtnIcon,
+html.tssp-triton .sapFShellBar .sapMBtnContent,
+html.tssp-triton .sapFShellBar .sapFShellBarSecondTitle {
+  color: #ffffff !important;
+}
+/* TSS's header (#shell-header.sapUshellShellHeader) draws its icons in dark text
+   color, made for a light bar. On the navy bar they vanished (snapshot: back
+   button fg rgb(19, 30, 41) on rgb(24, 43, 73)). The avatar keeps its colors. */
+html.tssp-triton #shell-header :is(.sapUshellShellHeadItmCntnt, .sapUshellShellHeadAction, .sapUshellAppTitle, .sapUiIcon, .sapMBtnIcon),
+html.tssp-triton #shell-header :is(.sapUshellShellHeadItmCntnt, .sapUshellShellHeadAction, .sapUiIcon, .sapMBtnIcon)::before {
+  color: #ffffff !important;
+}
+/* TSS gives a hovered header button a white background (snapshot: the back
+   button's icon span after a tap, which phones keep "hovered"). With white
+   icons that is a blank white square, so the icon spans stay clear and the
+   button gets a faint highlight instead. */
+html.tssp-triton #shell-header :is(.sapUshellShellHeadItmCntnt, .sapUshellAppTitle, .sapUshellShellHeadAction) {
+  background: transparent !important;
+}
+html.tssp-triton #shell-header .sapUshellShellHeadItm:active {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+@media (hover: hover) {
+  html.tssp-triton #shell-header .sapUshellShellHeadItm:is(:hover, :focus-visible) {
+    background: rgba(255, 255, 255, 0.12) !important;
+  }
+}
+
+/* ---------- TSS's top bar (header.js) ---------- */
+/* TS+'s search in place of TSS's (in the bar, and inside the "..." menu on phones). */
+html.tssp-search a#sf.sapUshellShellHeadItm,
+html.tssp-search #headEndItemsOverflow li[id$="-sf"] { display: none !important; }
+#tssp-search {
+  flex: none; align-self: center; display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; margin: 0 4px; padding: 0; border: 0; border-radius: 8px;
+  background: transparent; color: #fff; cursor: pointer;
+}
+#tssp-search:active { background: rgba(255, 255, 255, 0.2); }
+@media (hover: hover) { #tssp-search:hover { background: rgba(255, 255, 255, 0.12); } }
+#tssp-search:focus-visible { outline: 2px solid #ffcd00; outline-offset: 1px; }
+@media (pointer: coarse) { #tssp-search { width: 44px; height: 44px; margin: 0; } }
+/* The page title: gone on the home page, plain text elsewhere. */
+html.tssp-athome #shellAppTitle { display: none !important; }
+:where(html:not([data-tssp-off])) #shellAppTitle, :where(html:not([data-tssp-off])) #shellAppTitle * { pointer-events: none !important; cursor: default !important; }
+:where(html:not([data-tssp-off])) #shellAppTitle .sapUshellShellHeadAction { display: none !important; }
+/* TSS still puts the keyboard there when a page opens: plain text has no box around it. */
+:where(html:not([data-tssp-off])) #shellAppTitle :is(.sapUshellAppTitle, .sapUshellAppTitleClickable):focus, :where(html:not([data-tssp-off])) #shellAppTitle:focus { outline: none !important; border-color: transparent !important; box-shadow: none !important; }
+/* The back button and the bell come a moment after the rest of the bar: their places are kept, so nothing moves. */
+html.tssp-headwait #shell-header-hdr-begin:not(:has(#backBtn))::before,
+html.tssp-headwait #shell-header-hdr-end:has(#userActionsMenuHeaderButton):not(:has(#NotificationsCountButton, #endItemsOverflowBtn))::before {
+  content: ''; flex: none; align-self: center; width: 44px; height: 44px; background: #fff;
+}
+html.tssp-headwait #shell-header-hdr-begin:not(:has(#backBtn))::before {
+  margin-inline: 0 8px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M25 15.5 18.5 22l6.5 6.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 44px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M25 15.5 18.5 22l6.5 6.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 44px no-repeat;
+}
+html.tssp-headwait #shell-header-hdr-end::before {
+  margin-inline: 8px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M16 26.5v-6a6 6 0 0 1 12 0v6l1.5 1.5h-15z'/%3E%3Cpath d='M20.5 30.5h3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") center / 44px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M16 26.5v-6a6 6 0 0 1 12 0v6l1.5 1.5h-15z'/%3E%3Cpath d='M20.5 30.5h3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") center / 44px no-repeat;
+}
+@media (max-width: 640px) {
+  html.tssp-headwait #shell-header-hdr-end::before { margin-inline: 0 8px; -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='16' cy='22' r='1.8'/%3E%3Ccircle cx='22' cy='22' r='1.8'/%3E%3Ccircle cx='28' cy='22' r='1.8'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='16' cy='22' r='1.8'/%3E%3Ccircle cx='22' cy='22' r='1.8'/%3E%3Ccircle cx='28' cy='22' r='1.8'/%3E%3C/svg%3E"); }
+}
+/* The profile menu: Settings and Sign Out. */
+:where(html:not([data-tssp-off])) #sapUshellUserActionsMenuPopover ul:has(> li[id$="-userSettingsBtn"]) > li:not([id$="-userSettingsBtn"], [id$="-logoutBtn"]) {
+  display: none !important;
+}
+
+html.tssp-triton:not(.tssp-dark, .tssp-contrast) .sapMBtnEmphasized > .sapMBtnInner {
+  background: #00629b !important;
+  border-color: #00629b !important;
+}
+html.tssp-triton:not(.tssp-dark, .tssp-contrast) .sapMLnk:not(.sapMLnkDsbl) {
+  color: #00629b;
+}
+
+html.tssp-picking,
+html.tssp-picking * {
+  cursor: crosshair !important;
+}
+
+/* ---------- Home page tidy-up (home.js) ---------- */
+
+/* Hiding (main campus mode, empty widgets) uses inline styles so it
+   also works inside web components' shadow roots; see hideEl in core.js. */
+
+/* Overview Page cards (the real TSS home page) are positioned by script with
+   fixed heights. home.js sets tssp-ovpflow and an `order` on each card so they
+   stack in normal flow: hidden cards leave no hole and cards shrink to fit
+   their new content. On computers it adds tssp-ovpdesk: see "One page" below. */
+/* home.js measures the empty space above the first card and pulls the cards up. */
+html.tssp-ovpflow .sapUshellEasyScanLayout {
+  margin-top: calc(-1 * var(--tssp-ovp-pull, 0px)) !important;
+}
+html.tssp-ovpflow .sapUshellEasyScanLayout,
+html.tssp-ovpflow .sapUshellEasyScanLayoutInner {
+  height: auto !important;
+  min-height: 0 !important;
+}
+html.tssp-ovpflow .sapUshellEasyScanLayoutInner {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+html.tssp-ovpflow .easyScanLayoutItemWrapper {
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+html.tssp-ovpflow .easyScanLayoutItemWrapper :is(.sapUiComponentContainer, .sapUiComponentContainer > div, .sapUiView,
+  .sapOvpBaseCardWrapper, .sapOvpBaseCard, .sapOvpCardContentContainer) {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+
+/* App grid: link lists become a grid of icons: on phones everywhere, on computers in the home page's cards (home.js marks them). */
+html.tssp-appgrid [data-tssp-grid] {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 2px 4px !important;
+  padding: 6px 4px 10px !important;
+  height: auto !important;
+}
+html.tssp-appgrid [data-tssp-tile] {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 10px 2px 8px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: center !important;
+}
+html.tssp-appgrid [data-tssp-flat] {
+  display: contents !important;
+}
+html.tssp-appgrid [data-tssp-tile-extra] {
+  display: none !important;
+}
+html.tssp-appgrid [data-tssp-tile-icon] {
+  margin: 0 !important;
+  flex: none !important;
+}
+html.tssp-appgrid img[data-tssp-tile-icon] {
+  width: 44px !important;
+  height: 44px !important;
+}
+html.tssp-appgrid [data-tssp-tile-text] {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3; /* "My / Appointment / Times" */
+  overflow: hidden !important;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 11.5px !important;
+  line-height: 1.25 !important;
+  white-space: normal !important;
+  word-break: break-word;
+}
+
+/* ---------- One page: the home page on computers (home.js) ----------
+   TSS's cards become one panel over the campus photo: your name on top, the
+   apps as icons, your courses in a row under them, and the calendar on the
+   right. The cards lose their own box; hairlines separate them. */
+html.tssp-ovpdesk .sapUshellEasyScanLayout {
+  position: relative !important;
+  left: var(--tssp-ovp-shift, 0px) !important;
+  overflow: visible !important;
+  text-align: left !important;
+  white-space: normal !important;
+}
+html.tssp-ovpdesk .sapUshellEasyScanLayoutInner {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 352px !important;
+  grid-template-rows: auto auto auto 1fr !important;
+  align-items: stretch !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 1240px !important;
+  margin: 0 auto !important;
+  border-radius: 16px;
+  background: var(--tssp-card) !important;
+  box-shadow: 0 0 2px rgba(34, 53, 72, .2), 0 4px 16px rgba(34, 53, 72, .18);
+  overflow: hidden;
+}
+html.tssp-ovpdesk .easyScanLayoutItemWrapper,
+html.tssp-ovpdesk .sapUshellEasyScanLayoutInner > .tssp-pass-card {
+  grid-column: 1 / -1 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html.tssp-ovpdesk .sapUshellEasyScanLayoutInner > .tssp-pass-card {
+  grid-row: 1;
+  padding: 12px 24px 4px !important;
+  border-radius: 0;
+  border-bottom: 1px solid var(--tssp-line);
+  box-shadow: none !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 32px;
+}
+/* Two or more classes: side by side. */
+html.tssp-ovpdesk .sapUshellEasyScanLayoutInner > .tssp-pass-card:has(.tssp-pass-row ~ .tssp-pass-row) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  html.tssp-ovpdesk .sapUshellEasyScanLayoutInner > .tssp-pass-card.tssp-pass-card { grid-template-columns: minmax(0, 1fr); }
+}
+html.tssp-ovpdesk .sapUshellEasyScanLayoutInner > .tssp-pass-card > .tssp-pass-head { grid-column: 1 / -1; }
+html.tssp-ovpdesk.tssp-ovpflow [data-tssp-me] .tssp-me { padding: 8px 24px; border-bottom: 0; }
+html.tssp-ovpdesk .tssp-me-text { flex: 0 1 auto; }
+html.tssp-ovpdesk .tssp-me:hover .tssp-me-name { color: var(--tssp-link); }
+/* Opened: one line under the name with your photo, email and address. */
+html.tssp-ovpdesk [data-tssp-me="open"] .sapMQuickViewCard :is(.sapMNav, .sapMNavItem, .sapMScrollCont, .sapMScrollContScroll) {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+html.tssp-ovpdesk [data-tssp-me="open"] .sapMQuickViewPage { padding: 4px 24px 16px !important; box-sizing: border-box; }
+html.tssp-ovpdesk [data-tssp-me="open"] .sapMScrollContScroll { display: flex !important; align-items: center; gap: 24px; }
+html.tssp-ovpdesk [data-tssp-me="open"] .sapMQuickViewCard :is(.sapUiHLayout, .sapUiHLayoutChildWrapper, .sapUiSimpleForm) { margin: 0 !important; padding: 0 !important; }
+html.tssp-ovpdesk [data-tssp-me="open"] .sapMQuickViewCard .sapFAvatar { width: 56px !important; height: 56px !important; margin: 0 !important; border-radius: 50% !important; overflow: hidden; }
+html.tssp-ovpdesk [data-tssp-me="open"] .sapMQuickViewCard .sapFAvatar .sapFAvatarImageHolder { border-radius: 50% !important; }
+html.tssp-ovpdesk [data-tssp-me="open"] .sapUiFormResGridCont {
+  display: grid !important;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  gap: 2px 40px;
+  width: auto !important;
+  padding: 0 !important;
+}
+html.tssp-ovpdesk [data-tssp-me="open"] .sapUiFormResGridCont::before,
+html.tssp-ovpdesk [data-tssp-me="open"] .sapUiFormResGridCont::after { display: none !important; }
+html.tssp-ovpdesk [data-tssp-me="open"] .sapUiFormResGridCont > * { float: none !important; width: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; text-align: left !important; }
+html.tssp-ovpdesk [data-tssp-me="open"] .sapUiFormResGridCont .sapMLabel { width: auto !important; text-align: left !important; font-size: 12.5px !important; }
+html.tssp-ovpdesk [data-tssp-me="open"] .sapUiFormResGridCont :is(.sapMText, .sapMLnk) { font-size: 14px !important; white-space: nowrap !important; }
+html.tssp-ovpdesk [data-tssp-spot="me"] { grid-row: 2; border-bottom: 1px solid var(--tssp-line) !important; }
+html.tssp-ovpdesk [data-tssp-spot="apps"] { grid-row: 3; }
+html.tssp-ovpdesk [data-tssp-spot="courses"] { grid-row: 4; border-top: 1px solid var(--tssp-line) !important; }
+html.tssp-ovpdesk [data-tssp-spot="more"] { grid-row: var(--tssp-row, auto); border-top: 1px solid var(--tssp-line) !important; }
+html.tssp-ovpdesk [data-tssp-spot="classes"] { grid-row: 3 / span 2; grid-column: 2 !important; border-left: 1px solid var(--tssp-line) !important; }
+html.tssp-ovpdesk .sapUshellEasyScanLayoutInner:has(> [data-tssp-spot="classes"]) > :is([data-tssp-spot="apps"], [data-tssp-spot="courses"]) {
+  grid-column: 1 !important;
+}
+/* The cards' own boxes, shadows and lines go: the panel is the only box. */
+html.tssp-ovpdesk .easyScanLayoutItemWrapper:not(#a#a) :is(.sapUiComponentContainer, .sapOvpBaseCardWrapper, .sapOvpBaseCard, .sapOvpCardContentContainer,
+  .sapMCLI, .sapMList, .sapMSLI, .sapMObjLItem, .sapMQuickViewCard, .sapUiFormBackgrTranslucent) {
+  border: 0 !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+/* "No data" stays behind in lists that have filled up since. */
+html.tssp-ovpflow .easyScanLayoutItemWrapper ul:has(> .sapMSLI, > .sapMObjLItem) > .sapMListNoData { display: none !important; }
+html.tssp-ovpdesk .easyScanLayoutItemWrapper { border-radius: 0 !important; }
+/* TSS puts focus back on a card by script; a box around part of the panel only helps keyboard users. */
+html.tssp-ovpdesk:not(.tssp-keys) .easyScanLayoutItemWrapper:focus { outline: none !important; }
+html.tssp-ovpdesk .easyScanLayoutItemWrapper :is(.sapUiComponentContainer, .sapUiComponentContainer > div, .sapUiView, .sapOvpBaseCardWrapper, .sapOvpBaseCard) {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+html.tssp-ovpdesk .easyScanLayoutItemWrapper > .lastElement { display: none !important; }
+html.tssp-ovpdesk .sapOvpCardContentContainer { overflow: visible !important; }
+/* Small quiet titles. */
+html.tssp-ovpdesk .easyScanLayoutItemWrapper .sapMCLI, html.tssp-ovpdesk .easyScanLayoutItemWrapper .sapMCLI .sapMLIBContent { padding: 0 !important; }
+html.tssp-ovpdesk .ovpHeaderContainer {
+  align-items: center !important;
+  padding: 12px 16px 0 24px !important;
+  box-sizing: border-box;
+}
+html.tssp-ovpdesk .ovpHeaderContainer .sapOvpCardTitle {
+  margin: 0 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+html.tssp-ovpdesk .tssp-plan-btn { min-height: 30px; padding: 4px 12px; font-size: 13px; }
+html.tssp-ovpdesk .ovpHeaderContainer > .sapMFlexItem:not(:has(.sapOvpCardTitle)) {
+  flex: 1 1 auto !important;
+  text-align: right !important;
+}
+html.tssp-ovpdesk .ovpHeaderContainer > .sapMFlexItem:not(:has(.sapOvpCardTitle)) .sapMText {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  white-space: nowrap !important;
+  font-size: 13px !important;
+  color: var(--tssp-label) !important;
+}
+/* The icons speak for themselves; the title stays for screen readers. */
+html.tssp-ovpdesk.tssp-appgrid [data-tssp-spot="apps"]:has([data-tssp-grid]) .sapMCLI {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%);
+}
+html.tssp-ovpdesk.tssp-appgrid .easyScanLayoutItemWrapper [data-tssp-grid] {
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)) !important;
+  gap: 4px !important;
+  padding: 12px 16px !important;
+}
+html.tssp-ovpdesk .easyScanLayoutItemWrapper .iconLine { margin: 0 !important; }
+html.tssp-ovpdesk.tssp-appgrid .easyScanLayoutItemWrapper [data-tssp-tile] {
+  padding: 14px 6px 12px !important;
+  gap: 8px !important;
+  cursor: pointer;
+}
+html.tssp-ovpdesk.tssp-appgrid .easyScanLayoutItemWrapper [data-tssp-tile]:hover {
+  background: var(--tssp-hover) !important;
+}
+html.tssp-ovpdesk.tssp-appgrid .easyScanLayoutItemWrapper img[data-tssp-tile-icon] {
+  width: 52px !important;
+  height: 52px !important;
+}
+html.tssp-ovpdesk.tssp-appgrid .easyScanLayoutItemWrapper [data-tssp-tile-text] {
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+}
+/* Your courses, side by side: name, code and term, units. */
+html.tssp-ovpdesk [data-tssp-spot="courses"] .sapMList { margin: 0 !important; }
+html.tssp-ovpdesk [data-tssp-spot="courses"] .sapMListItems {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+  gap: 4px !important;
+  padding: 4px 16px 12px !important;
+}
+html.tssp-ovpdesk [data-tssp-spot="courses"] .sapMObjLItem {
+  min-height: 0 !important;
+  padding: 8px !important;
+  border-radius: 12px !important;
+}
+html.tssp-ovpdesk [data-tssp-spot="courses"] .sapMObjLItem .sapMLIBContent { width: 100% !important; margin: 0 !important; padding: 0 !important; }
+/* TSS floats the units beside the name and keeps the lines under them: a grid lets the code sit right below the name. */
+html.tssp-ovpdesk [data-tssp-spot="courses"] .sapMObjLTopRow { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; min-height: 0 !important; height: auto !important; }
+html.tssp-ovpdesk [data-tssp-spot="courses"] .sapMObjLNumberDiv { grid-column: 2; grid-row: 1; float: none !important; width: auto !important; }
+html.tssp-ovpdesk [data-tssp-spot="courses"] .sapMObjectNumberInner { white-space: nowrap; }
+html.tssp-ovpdesk [data-tssp-spot="courses"] :is(.sapMObjectNumberText, .sapMObjectNumberUnit) { display: inline !important; }
+html.tssp-ovpdesk [data-tssp-spot="courses"] .sapMObjectNumberUnit { margin-left: 4px !important; }
+html.tssp-ovpdesk [data-tssp-spot="courses"] :is(.sapMObjLAttrDiv, .sapMObjLAttrRow, .sapMObjLBottomRow) { width: 100% !important; max-width: none !important; }
+html.tssp-ovpdesk [data-tssp-spot="courses"] .sapMObjLTitle { font-size: 14px !important; font-weight: 700 !important; text-align: left !important; }
+html.tssp-ovpdesk [data-tssp-spot="courses"] .sapMObjectNumberText { font-size: 14px !important; }
+html.tssp-ovpdesk [data-tssp-spot="courses"] :is(.sapMObjectNumberUnit, .sapMObjLAttrDiv .sapMText) { font-size: 12.5px !important; }
+html.tssp-ovpdesk [data-tssp-spot="courses"] :is(.sapMObjLBottomRow, .sapMObjLAttrRow, .sapMObjLAttrDiv) { padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
+html.tssp-ovpdesk [data-tssp-spot="courses"] :is(.sapMObjLItem, .ovpHeaderContainer .sapOvpCardTitle) { cursor: pointer; }
+html.tssp-ovpdesk .easyScanLayoutItemWrapper:not(#a#a)[data-tssp-spot="courses"] .sapMObjLItem:hover { background-color: var(--tssp-hover) !important; }
+html.tssp-ovpdesk [data-tssp-spot="courses"] .ovpHeaderContainer .sapOvpCardTitle:hover { color: var(--tssp-link) !important; }
+/* The calendar beside them. */
+html.tssp-ovpdesk [data-tssp-spot="classes"] .ovpHeaderContainer { padding: 12px 16px 0 20px !important; }
+html.tssp-ovpdesk [data-tssp-spot="classes"] .sapOvpCardContentContainer { overflow: hidden auto !important; }
+html.tssp-ovpdesk [data-tssp-spot="classes"] .sapOvpCardContentContainer :is(.equalColumns, .columns) { width: 100% !important; box-sizing: border-box; }
+html.tssp-ovpdesk [data-tssp-spot="classes"] figure .sapMTitle, html.tssp-ovpdesk [data-tssp-spot="classes"] figure .sapMTitle span { font-size: 14px !important; font-weight: 400 !important; color: var(--tssp-label) !important; }
+html.tssp-ovpdesk [data-tssp-spot="classes"] .columns { flex-wrap: wrap !important; padding: 0 8px 8px !important; }
+/* TSS blanks the title while it redraws the card. */
+html.tssp-ovpdesk [data-tssp-spot="classes"] .ovpHeaderContainer { min-height: 44px; }
+html.tssp-ovpdesk [data-tssp-spot="classes"] .ovpHeaderContainer .sapOvpCardTitle:empty::before { content: "Upcoming Classes"; }
+/* Tight enough for the calendar and a day's classes to fit the window. */
+html.tssp-ovpdesk [data-tssp-spot="classes"] .columns .sapMFlexItem { margin: 0 !important; padding: 0 !important; }
+html.tssp-ovpdesk [data-tssp-spot="classes"] .sapUiCal { padding: 0 !important; }
+html.tssp-ovpdesk [data-tssp-spot="classes"] .sapUiUnifiedLegend { margin: 0 !important; padding: 8px 0 !important; }
+html.tssp-ovpdesk [data-tssp-spot="classes"] .custWrap.sapMList { width: auto !important; margin: 0 8px !important; max-height: 212px; overflow: hidden auto; border-top: 1px solid var(--tssp-line) !important; }
+html.tssp-ovpdesk [data-tssp-spot="classes"] .sapMNLI { width: auto !important; padding: 8px 4px !important; background: transparent !important; }
+html.tssp-ovpdesk [data-tssp-spot="classes"] .sapMNLIContent { padding: 0 !important; }
+html.tssp-ovpdesk [data-tssp-spot="classes"] .sapMNLITitle { padding: 0 !important; }
+html.tssp-ovpdesk [data-tssp-spot="classes"] .sapMNLITitleText { font-weight: 700; }
+html.tssp-ovpdesk [data-tssp-spot="classes"] .sapMNLIDescription { margin: 0 !important; font-size: 13px !important; }
+html.tssp-ovpdesk [data-tssp-spot="classes"] .sapMNLIFooter { padding: 0 !important; }
+html.tssp-ovpdesk [data-tssp-spot="classes"] .sapMNLIFooterItem { font-size: 12.5px !important; }
+/* A day with no classes says so once. */
+html.tssp-ovpdesk [data-tssp-spot="classes"] figure { padding: 8px 0 !important; }
+html.tssp-ovpdesk [data-tssp-spot="classes"] .sapMIllustratedMessageDescription,
+html.tssp-ovpdesk [data-tssp-spot="classes"] .sapMFlexItem:has(> figure) ~ .sapMFlexItem { display: none !important; }
+html.tssp-ovpdesk [data-tssp-spot="classes"] .columns > .sapMFlexItem { flex: 1 1 100% !important; max-width: 100% !important; }
+html.tssp-ovpdesk.tssp-cal [data-tssp-spot="classes"] .sapUiCalItem { height: 34px !important; }
+/* Narrow windows: one column, the calendar after the courses. */
+@media (max-width: 900px) {
+  html.tssp-ovpdesk .sapUshellEasyScanLayoutInner { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: none !important; }
+  html.tssp-ovpdesk .sapUshellEasyScanLayoutInner > .easyScanLayoutItemWrapper[data-tssp-spot] { grid-column: 1 !important; }
+  html.tssp-ovpdesk [data-tssp-spot="classes"] { grid-row: 5; border-left: 0 !important; border-top: 1px solid var(--tssp-line) !important; }
+  html.tssp-ovpdesk [data-tssp-spot="more"] { grid-row: calc(var(--tssp-row, 5) + 1); }
+}
+
+/* ---------- Phone fixes across TSS (phone.js) ---------- */
+@media (max-width: 640px) {
+  /* Compact tables: the details UI5 stacks under each row ("pop-in"), one
+     per line, become a 3-column grid. Long values take a whole row. */
+  html.tssp-tables .sapMListTblSubCnt {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px 12px !important;
+    padding-top: 2px !important;
+    padding-bottom: 8px !important;
+  }
+  html.tssp-tables .sapMListTblSubCntRow {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important; /* UI5 centers "inline" details, which only suits its own one-line layout */
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html.tssp-tables .sapMListTblSubCntRow[data-tssp-wide] {
+    grid-column: 1 / -1 !important;
+  }
+  /* A time range takes two of the three columns, so it stays on one line. */
+  html.tssp-tables .sapMListTblSubCntRow[data-tssp-span] {
+    grid-column-end: span 2 !important;
+  }
+  /* A label with nothing under it. */
+  html.tssp-tables .sapMListTblSubCntRow[data-tssp-none] {
+    display: none !important;
+  }
+  /* An instructor with a RateMyProfessors chip: the whole row, name and chip side by side. */
+  html.tssp-tables .sapMListTblSubCntRow:has(.tssp-rmp) {
+    grid-column: 1 / -1 !important;
+  }
+  html.tssp-tables .sapMListTblSubCntRow:has(.tssp-rmp) > .sapMListTblSubCntVal {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 2px 8px !important;
+  }
+  html.tssp-tables .sapMListTblSubCntHdr,
+  html.tssp-tables .sapMListTblSubCntHdr :is(.sapMText, .sapMLabel) {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 0.75rem !important;
+    line-height: 1.25 !important;
+  }
+  /* Labels wrap instead of being cut off ("Submission Da"). */
+  html.tssp-tables .sapMListTblSubCntHdr :is(.sapMLabel, .sapMLabelInner, .sapMLabelTextWrapper, bdi) {
+    height: auto !important;
+    white-space: normal !important;
+  }
+  html.tssp-tables .sapMListTblSubCntSpr {
+    display: none !important;
+  }
+  html.tssp-tables .sapMListTblSubCntVal {
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-wrap: anywhere;
+  }
+
+  /* Fit to phone: big header photos (150px in Academic History) shrink. */
+  html.tssp-phonefit .sapFDynamicPageHeader .sapFAvatar:is(.sapFAvatarCustom, .sapFAvatarXL, .sapFAvatarL) {
+    width: 64px !important;
+    height: 64px !important;
+    font-size: 1.5rem !important;
+  }
+  /* The timetable's week view loses 64px to padding around it. */
+  html.tssp-phonefit .sapFDynamicPageContent:has(.sapMSinglePC) {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  html.tssp-phonefit .sapUiDSC:has(.sapMSinglePC),
+  html.tssp-phonefit .sapUiDSC:has(.sapMSinglePC) > .sapUiDSCM {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  /* A list's title next to a search box (My Courses: "Modules (7)" squeezed to
+     "Modul..."): the title gets its own line, the search box the one below. */
+  html.tssp-phonefit .sapMListHdrTBar:has(> .sapMTitle):has(> .sapMSF) {
+    flex-wrap: wrap !important;
+    height: auto !important;
+    row-gap: 4px !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
+  html.tssp-phonefit .sapMListHdrTBar:has(> .sapMSF) > .sapMTitle {
+    flex: 1 0 100% !important;
+    max-width: none !important;
+    width: auto !important;
+  }
+  html.tssp-phonefit .sapMListHdrTBar:has(> .sapMTitle) > .sapMSF {
+    flex: 1 1 0 !important;
+    width: auto !important;
+  }
+  html.tssp-phonefit .sapMListHdrTBar:has(> .sapMTitle):has(> .sapMSF) > .sapMTBSpacer {
+    display: none !important;
+  }
+  /* Forms (the TEA request): TSS gives some fields a third of the width, which
+     cuts "Pass/No Pass" to "Pas". One field to a line gets the whole line;
+     fields that share a line share it evenly. */
+  html.tssp-phonefit .sapUiFormResGridCont > div > .sapMInputBase {
+    width: 100% !important;
+  }
+  html.tssp-phonefit .sapUiFormResGridCont > div > .sapMHBox > .sapMFlexItem:has(> .sapMInputBase) {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+  }
+  html.tssp-phonefit .sapUiFormResGridCont > div > .sapMHBox > .sapMFlexItem > .sapMInputBase {
+    display: flex !important;
+    width: auto !important;
+  }
+  /* TEA questions: a centered block half the screen wide. */
+  html.tssp-phonefit .qnaAlignedBlock {
+    width: 100% !important;
+    max-width: none !important;
+  }
+  html.tssp-phonefit .qnaAlignedBlock .sapMHBox > .sapMVBox {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+  }
+  html.tssp-phonefit .qnaAlignedBlock .sapMTextArea {
+    width: 100% !important;
+  }
+  /* The next-step button floats over the form; put it at the end of its step. */
+  html.tssp-phonefit .sapMWizardStep > .sapMWizardNextButtonVisible {
+    position: static !important;
+    margin: 16px 0 !important;
+  }
+  /* Tables marked by phone.js: columns as wide as what is in them. */
+  html.tssp-phonefit table[data-tssp-fit] {
+    table-layout: auto !important;
+  }
+  html.tssp-phonefit table[data-tssp-fit] > thead > tr > th.sapMListTblHeaderCell {
+    width: auto !important;
+  }
+  html.tssp-phonefit table[data-tssp-fit] > thead .sapMText {
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+  }
+  html.tssp-phonefit table[data-tssp-fit] > tbody .sapMText {
+    overflow-wrap: anywhere !important;
+  }
+  /* ...and tables whose button did not fit: it gets a line of its own under the row, and the other columns share the width. */
+  html.tssp-phonefit table[data-tssp-drop],
+  html.tssp-phonefit table[data-tssp-drop] > :is(thead, tbody) { display: block !important; }
+  html.tssp-phonefit table[data-tssp-drop] > :is(thead, tbody) > tr:has(> .sapMListTblCell) {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    height: auto !important;
+    padding: 6px 4px !important;
+    border-bottom: 1px solid var(--tssp-line) !important;
+  }
+  html.tssp-phonefit table[data-tssp-drop] > :is(thead, tbody) > tr > :is(th, td) { display: none !important; }
+  html.tssp-phonefit table[data-tssp-drop] > :is(thead, tbody) > tr > .sapMListTblCell:has(*) {
+    display: block !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 4px !important;
+    border: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html.tssp-phonefit table[data-tssp-drop] > thead > tr > .sapMListTblCell .sapMColumnHeader { padding: 0 !important; min-height: 0 !important; }
+  html.tssp-phonefit table[data-tssp-drop] > thead > tr > .sapMListTblCell:not(:has(.sapMText:not(:empty), .sapMLabel)) { display: none !important; }
+  html.tssp-phonefit table[data-tssp-drop] > tbody > tr > .sapMListTblCell:has(> .sapMBtn) { flex: 1 0 100% !important; }
+  html.tssp-phonefit table[data-tssp-drop] > tbody > tr > .sapMListTblCell > .sapMBtn { width: 100% !important; }
+  html.tssp-phonefit table[data-tssp-drop] .tssp-rmp { margin: 2px 0 0; }
+
+  /* Academic History, External Work in detail: what you took, an arrow, what it counts as. TSS's fixed widths
+     run off the screen; here both sides share it, under their headings (the first, "Group", is only a number). */
+  html.tssp-phonefit [id*="myAcHist"] .sapMPanelContent:has(> .sapMVBox .sapMPanelContent > .sapMHBox > .sapMFlexItem > .sapMList) > .sapMHBox:has(> .sapMHBox),
+  html.tssp-phonefit [id*="myAcHist"] .sapMPanelContent > .sapMHBox:has(> .sapMFlexItem > .sapMList):has(> .sapMFlexItem > .sapUiIcon) {
+    display: grid !important;
+    grid-template-columns: 22px minmax(0, 1fr) 22px minmax(0, 1fr);
+    width: auto !important;
+  }
+  html.tssp-phonefit [id*="myAcHist"] .sapMPanelContent:has(> .sapMVBox .sapMPanelContent > .sapMHBox > .sapMFlexItem > .sapMList) > .sapMHBox:has(> .sapMHBox) { margin-inline: 0 !important; padding-inline: 8px !important; }
+  html.tssp-phonefit [id*="myAcHist"] .sapMPanelContent:has(> .sapMVBox .sapMPanelContent > .sapMHBox > .sapMFlexItem > .sapMList) > .sapMHBox:has(> .sapMHBox) > .sapMFlexItem:first-child { visibility: hidden; }
+  html.tssp-phonefit [id*="myAcHist"] .sapMPanelContent:has(> .sapMHBox > .sapMFlexItem > .sapMList) { padding-inline: 8px !important; }
+  html.tssp-phonefit [id*="myAcHist"] .sapMPanelContent > .sapMHBox:has(> .sapMFlexItem > .sapMList) > .sapMFlexItem,
+  html.tssp-phonefit [id*="myAcHist"] .sapMPanelContent:has(> .sapMVBox .sapMPanelContent > .sapMHBox > .sapMFlexItem > .sapMList) > .sapMHBox:has(> .sapMHBox) > .sapMFlexItem { width: auto !important; min-width: 0 !important; }
+  html.tssp-phonefit [id*="myAcHist"] .sapMPanelContent > .sapMHBox > .sapMFlexItem > .sapUiIcon { margin-inline: 2px !important; }
+  html.tssp-phonefit [id*="myAcHist"] .sapMPanelContent > .sapMHBox > .sapMFlexItem > .sapMList .sapMHBox > .sapMVBox { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; }
+  html.tssp-phonefit [id*="myAcHist"] .sapMPanelContent > .sapMHBox > .sapMFlexItem > .sapMList .sapMHBox > .sapMVBox .sapMText { width: auto !important; overflow-wrap: anywhere; }
+  html.tssp-phonefit [id*="myAcHist"] .sapMPanelContent > .sapMHBox > .sapMFlexItem > .sapMList .sapMHBox > .sapMVBox + .sapMFlexItem,
+  html.tssp-phonefit [id*="myAcHist"] .sapMPanelContent > .sapMHBox > .sapMFlexItem > .sapMList .sapMHBox > .sapMVBox + .sapMFlexItem > .sapMText,
+  html.tssp-phonefit [id*="myAcHist"] .sapMPanelContent:has(> .sapMVBox .sapMPanelContent > .sapMHBox > .sapMFlexItem > .sapMList) > .sapMHBox > .sapMHBox > .sapMFlexItem > .sapMLabel { flex: none !important; width: auto !important; }
+}
+
+/* TEA requests' status ("Approved" in a box): TSS draws the icon and the word at two heights, and cuts the box off below. */
+html.tssp-tables .sapMListTbl .sapMObjStatusInverted:has(> .sapMObjStatusIcon) { display: inline-flex !important; align-items: stretch !important; }
+html.tssp-tables .sapMListTbl .sapMObjStatusInverted:has(> .sapMObjStatusIcon) > :is(.sapMObjStatusIcon, .sapMObjStatusText) {
+  display: inline-flex !important; align-items: center !important; height: 22px !important; min-height: 0 !important; margin-block: 0 !important; padding-block: 0 !important; line-height: 1 !important; box-sizing: border-box !important;
+}
+
+/* The same fixes on computers, where there is room for one line. */
+@media (min-width: 641px) {
+  /* Details UI5 stacks under a row (TEA requests' "Submission Date") share a line. */
+  html.tssp-tables .sapMListTblSubCnt:not([data-tssp-soc]) {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    gap: 2px 28px !important;
+    padding-top: 0 !important;
+    padding-bottom: 8px !important;
+  }
+  html.tssp-tables .sapMListTblSubCnt:not([data-tssp-soc]) > .sapMListTblSubCntRow {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  /* Academic History's photo is taller than everything beside it. */
+  html.tssp-phonefit .sapFDynamicPageHeader .sapFAvatar:is(.sapFAvatarCustom, .sapFAvatarXL) {
+    width: 104px !important;
+    height: 104px !important;
+  }
+  html.tssp-phonefit .sapFDynamicPageHeader .sapFAvatarCustom > .sapFAvatarImageHolder {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  html.tssp-phonefit table[data-tssp-fit] {
+    table-layout: auto !important;
+  }
+  html.tssp-phonefit table[data-tssp-fit] > thead > tr > th.sapMListTblHeaderCell {
+    width: auto !important;
+  }
+}
+
+/* The TEA request on computers. */
+@media (min-width: 641px) {
+  /* Who you are, on one line over the steps. */
+  html.tssp-phonefit .sapMVBox:has(> .sapMWizard, > .sapMFlexItem > .sapMWizard) > .sapMFlexItem:first-child > .sapUiSimpleForm .sapUiFormResGridCont {
+    display: grid !important;
+    grid-template-rows: auto auto auto;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    column-gap: 40px;
+    padding: 0 16px 12px !important;
+  }
+  html.tssp-phonefit .sapMVBox:has(> .sapMWizard, > .sapMFlexItem > .sapMWizard) > .sapMFlexItem:first-child > .sapUiSimpleForm .sapUiFormResGridCont > div {
+    float: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html.tssp-phonefit .sapMVBox:has(> .sapMWizard, > .sapMFlexItem > .sapMWizard) > .sapMFlexItem:first-child > .sapUiSimpleForm .sapUiFormResGridCont > div:has(.sapMTitle) {
+    grid-row: 1;
+    grid-column: 1 / span 6;
+  }
+  html.tssp-phonefit .sapMVBox:has(> .sapMWizard, > .sapMFlexItem > .sapMWizard) > .sapMFlexItem:first-child > .sapUiSimpleForm :is(.sapMText, .sapMLabel) {
+    width: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+  }
+  /* Fields all one width, wide enough to read what you picked; two that share a line share it. */
+  html.tssp-phonefit .sapMWizardStep .sapUiFormResGridCont > div > .sapMInputBase:not(.sapMTextArea),
+  html.tssp-phonefit .sapMWizardStep .sapUiFormResGridCont > div > .sapMHBox:has(> .sapMFlexItem > .sapMInputBase) {
+    width: 520px !important;
+    max-width: 100% !important;
+  }
+  html.tssp-phonefit .sapMWizardStep .sapUiFormResGridCont > div > .sapMHBox > .sapMFlexItem:has(> .sapMInputBase) {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+  }
+  html.tssp-phonefit .sapMWizardStep .sapUiFormResGridCont > div > .sapMHBox > .sapMFlexItem > .sapMInputBase {
+    display: flex !important;
+    width: auto !important;
+  }
+  html.tssp-phonefit .sapMWizardStep .sapUiFormResGridCont > div > :is(.sapMInputBase:not(.sapMTextArea), .sapMHBox > .sapMFlexItem > .sapMInputBase) > .sapMInputBaseContentWrapper,
+  html.tssp-phonefit .sapMWizardStep .sapUiFormResGridCont > div > .sapMHBox > .sapMFlexItem > .sapMInputBase > .sapMInputBaseContentWrapper {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+  }
+  /* The questions line up with the fields above them, not in a narrow column in the middle. */
+  html.tssp-phonefit .qnaAlignedBlock {
+    align-self: stretch !important;
+    width: auto !important;
+    max-width: none !important;
+    margin-left: calc(16.667% - 43px) !important;
+    margin-right: 0 !important;
+  }
+  html.tssp-phonefit .qnaAlignedBlock .sapMHBox > .sapMVBox {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+  }
+  html.tssp-phonefit .qnaAlignedBlock .sapMTextArea {
+    width: 100% !important;
+  }
+}
+@media (min-width: 1504px) {
+  html.tssp-phonefit .qnaAlignedBlock {
+    margin-left: calc(25% - 43px) !important;
+  }
+}
+
+/* "More filters" button added under folded filter bars (phone.js). */
+.tssp-filter-toggle {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  margin: 4px 0 0;
+  padding: 8px 12px;
+  border: 1px dashed currentColor;
+  border-radius: 10px;
+  background: transparent;
+  color: #27367b;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+html.tssp-dark .tssp-filter-toggle {
+  color: #8fc5ff;
+}
+/* With filters folded, Go and Adapt Filters get a row of their own instead of
+   floating over the last field. */
+.sapUiAFLayout[data-tssp-folded] {
+  height: auto !important;
+  padding-bottom: 0 !important;
+}
+.sapUiAFLayout[data-tssp-folded] > .sapUiAFLayoutItem {
+  margin-bottom: 0 !important;
+}
+.sapUiAFLayout[data-tssp-folded] > .sapUiAFLayoutEnd {
+  position: static !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 6px 0 0 !important;
+  padding: 0 4px !important;
+  box-sizing: border-box !important;
+}
+.sapUiAFLayout[data-tssp-folded] > .sapUiAFLayoutEnd > .sapUiVlt {
+  width: auto !important;
+  float: none !important;
+}
+.sapUiAFLayout[data-tssp-folded] > .sapUiAFLayoutEnd > .sapUiVlt > .sapUiVltCell:first-child:not(:has(:is(.sapMText, .sapMLabel):not(:empty))) {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  /* The search box needs no empty line over it, and Go starts where the fields do. */
+  .sapUiAFLayoutItem [data-tssp-nolabel] { display: none !important; }
+  .sapUiAFLayout[data-tssp-folded] > .sapUiAFLayoutEnd { justify-content: flex-start !important; padding: 0 !important; }
+  .sapUiAFLayout[data-tssp-folded] > .sapUiAFLayoutEnd .sapUiHLayoutChildWrapper:empty { display: none !important; }
+  /* Appointment Times: title and filters in line with the cards. */
+  html.tssp-phonefit [id^="application-YStudent-apptTimes"] .sapMPageHeader .sapMBarPH { padding-inline: 16px !important; box-sizing: border-box; }
+  html.tssp-phonefit [id^="application-YStudent-apptTimes"] .sapMPageHeader .sapMBarPH .sapMTitle { margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
+  html.tssp-phonefit [id^="application-YStudent-apptTimes"] .sapUiCompFilterBar { padding-inline: 14px !important; box-sizing: border-box; }
+}
+
+/* Computers: what is left of the filters, Go, Adapt Filters and "More filters" sit in one row. */
+@media (min-width: 641px) {
+  .sapUiMdcFilterBarBase:has(> .tssp-filter-toggle) {
+    display: flex !important;
+    align-items: flex-end !important;
+    gap: 8px;
+    height: auto !important;
+  }
+  .sapUiMdcFilterBarBase:has(> .tssp-filter-toggle) > .sapUiAFLayout {
+    flex: 1 1 auto !important;
+    min-width: 0;
+  }
+  .sapUiMdcFilterBarBase > .tssp-filter-toggle {
+    flex: none;
+    width: auto;
+    min-height: 26px;
+    margin: 0 0 3px;
+    padding: 4px 12px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+  }
+  .sapUiMdcFilterBarBase > .tssp-filter-toggle:hover {
+    background: var(--tssp-hover);
+  }
+  .sapUiAFLayout[data-tssp-folded] > .sapUiAFLayoutItem:not(.sapUiAFLayoutSpacer) {
+    flex: 0 1 230px !important;
+  }
+  .sapUiAFLayout[data-tssp-folded] > .sapUiAFLayoutSpacer {
+    display: none !important;
+  }
+  .sapUiAFLayout[data-tssp-folded] > .sapUiAFLayoutEnd {
+    width: auto !important;
+    margin: 0 0 0 auto !important;
+    align-self: flex-end !important;
+  }
+}
+
+/* ---------- Dark mode polish ---------- */
+
+/* SAP's themes draw the UC San Diego logo at 60% of its size in TSS's own. */
+@media (min-width: 641px) {
+  html.tssp-saptheme #shell-header-icon {
+    margin: 0 23px !important;
+    transform: scale(1.53);
+  }
+}
+
+/* Outline each card so it stands apart from the page. On the Overview Page the
+   outline goes on the card itself, not its padded wrapper. */
+html.tssp-dark [id*="homeApp"] [data-tssp-section]:not(.easyScanLayoutItemWrapper),
+html.tssp-dark .sapOvpBaseCard {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+  border-radius: 14px !important;
+}
+html.tssp-dark .sapOvpBaseCard {
+  overflow: hidden !important;
+}
+/* Tone down bright white icon circles and pictures. */
+html.tssp-dark [data-tssp-section] img,
+html.tssp-dark .sapOvpBaseCard img.sapMSLIImg,
+html.tssp-dark [data-tssp-tile-icon] {
+  filter: brightness(0.8) saturate(0.9);
+}
+
+/* Phones: the top bar slides away while scrolling down and comes back when
+   scrolling up (phone.js). The content below grows into the space. */
+@media (max-width: 640px) {
+  html.tssp-autohead #header-shellArea {
+    transition: margin-top 0.2s ease;
+  }
+  html.tssp-autohead.tssp-headhidden #header-shellArea {
+    margin-top: calc(-1 * var(--tssp-head-h, 52px)) !important;
+  }
+}
+
+/* ---------- Cleaner calendar in home page cards (calendar.js) ----------
+   Structure from a snapshot of the real "Upcoming Classes" card: a
+   sap.ui.unified Calendar (.sapUiCal, 272px wide) in the left column of
+   .columns, day cells .sapUiCalItem (37x32) floated in [role=row] rows, class
+   days marked by .sapUiCalSpecialDate (a 5px bar), weekends filled grey, and
+   a two-column .sapUiUnifiedLegend below. */
+html.tssp-cal .sapOvpBaseCard .columns:has(.sapUiCal) {
+  flex-wrap: wrap !important;
+}
+html.tssp-cal .sapOvpBaseCard .columns:has(.sapUiCal) > .sapMFlexItem:has(.sapUiCal) {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+html.tssp-cal .sapOvpBaseCard .sapMFlexItem:has(> .sapUiCal),
+html.tssp-cal .sapOvpBaseCard .sapMFlexItem:has(> .sapUiUnifiedLegend) {
+  width: auto !important;
+  max-width: none !important;
+}
+html.tssp-cal .sapOvpBaseCard .sapUiCal {
+  width: 100% !important;
+  max-width: 420px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  background: transparent !important;
+}
+html.tssp-cal .sapOvpBaseCard .sapUiCal :is(.sapUiCalHead, .sapUiCalContent, .sapUiCalMonthView) {
+  width: auto !important;
+  background: transparent !important;
+}
+html.tssp-cal .sapOvpBaseCard .sapUiCalNoWeekNum [role=row] {
+  display: flex !important;
+  width: 100% !important;
+  height: auto !important;
+}
+html.tssp-cal .sapOvpBaseCard .sapUiCalNoWeekNum :is(.sapUiCalItem, .sapUiCalWH) {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  float: none !important;
+}
+html.tssp-cal .sapOvpBaseCard .sapUiCalWH {
+  font-size: 0.75rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+html.tssp-cal .sapOvpBaseCard .sapUiCalItem {
+  position: relative !important;
+  height: 40px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+html.tssp-cal .sapOvpBaseCard .sapUiCalItem::before,
+html.tssp-cal .sapOvpBaseCard .sapUiCalItem::after {
+  display: none !important;
+}
+html.tssp-cal .sapOvpBaseCard .sapUiCalItemText {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 32px !important;
+  height: 32px !important;
+  margin: 1px auto 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 0.875rem !important;
+  line-height: 1 !important;
+}
+html.tssp-cal .sapOvpBaseCard .sapUiCalItemWeekEnd:not(.sapUiCalItemSel) .sapUiCalItemText {
+  color: #6a7d90 !important;
+}
+html.tssp-cal .sapOvpBaseCard .sapUiCalItemOtherMonth .sapUiCalItemText {
+  opacity: 0.4;
+}
+/* Class days, holidays and other marked days: a dot under the date. */
+html.tssp-cal .sapOvpBaseCard .sapUiCalSpecialDate {
+  position: absolute !important;
+  top: auto !important;
+  bottom: 2px !important;
+  left: 50% !important;
+  right: auto !important;
+  width: 6px !important;
+  height: 6px !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  transform: translateX(-50%) !important;
+}
+/* ...and from last time, while TSS asks for them (calendar.js). */
+.tssp-dot { position: absolute; bottom: 2px; left: 50%; width: 6px; height: 6px; border-radius: 50%; transform: translateX(-50%); }
+html.tssp-calwait .sapOvpBaseCard:has(.sapUiCal) .tssp-plan-btn ~ .sapMFlexItem { visibility: hidden !important; } /* "0 classes" */
+html.tssp-calwait .sapOvpBaseCard:has(.sapUiCal) :is(.sapMIllustratedMessage :is(.sapMTitle, .sapMText) > *, .sapMIllustratedMessageDescription, .sapMListNoData) { display: none !important; } /* on phones also "Would you like to add one now?" and "No classes available today" */
+html.tssp-calwait .sapOvpBaseCard:has(.sapUiCal) .sapMIllustratedMessage .sapMTitle::before { content: "Loading your classes\2026"; font-size: 14px; font-weight: 400; color: var(--tssp-label); }
+ul[data-tssp-day] { display: flex !important; flex-direction: column !important; }
+/* Today: gold ring. Selected day: navy circle. */
+html.tssp-cal .sapOvpBaseCard .sapUiCalItemNow .sapUiCalItemText {
+  box-shadow: inset 0 0 0 2px #ffcd00 !important;
+  font-weight: 700 !important;
+}
+html.tssp-cal .sapOvpBaseCard .sapUiCalItemSel .sapUiCalItemText {
+  background: #182b49 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+html.tssp-cal .sapOvpBaseCard .sapUiCalItem .sapUiCalItemText {
+  outline: none !important;
+}
+/* UI5's own box around the chosen day. */
+html.tssp-cal .sapOvpBaseCard .sapUiCalItem .sapUiCalItemText::before,
+html.tssp-cal .sapOvpBaseCard .sapUiCalItem .sapUiCalItemText::after {
+  display: none !important;
+}
+html.tssp-cal.tssp-keys .sapOvpBaseCard .sapUiCalItem:focus-visible .sapUiCalItemText {
+  outline: 2px solid #00629b !important;
+  outline-offset: 1px;
+}
+html.tssp-cal.tssp-dark .sapOvpBaseCard .sapUiCalItemSel .sapUiCalItemText {
+  background: #8fc5ff !important;
+  color: #0b1a2e !important;
+}
+html.tssp-cal.tssp-dark .sapOvpBaseCard .sapUiCalItemWeekEnd:not(.sapUiCalItemSel) .sapUiCalItemText {
+  color: #9aa9b8 !important;
+}
+/* Legend: one wrapping line of small dots instead of two columns of squares. */
+html.tssp-cal .sapOvpBaseCard .sapUiUnifiedLegend {
+  width: auto !important;
+  background: transparent !important;
+}
+html.tssp-cal .sapOvpBaseCard .sapUiUnifiedLegendItems {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  width: auto !important;
+  columns: auto !important;
+}
+html.tssp-cal .sapOvpBaseCard .sapUiUnifiedLegendItem {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  width: auto !important;
+  float: none !important;
+  margin: 0 !important;
+}
+html.tssp-cal .sapOvpBaseCard .sapUiUnifiedLegendSquare {
+  width: 8px !important;
+  height: 8px !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  overflow: hidden;
+  background: transparent !important;
+  margin: 0 !important;
+}
+html.tssp-cal .sapOvpBaseCard .sapUiUnifiedLegendSquareColor {
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+}
+html.tssp-cal .sapOvpBaseCard .sapUiUnifiedLegendDescription {
+  width: auto !important;
+  font-size: 0.75rem !important;
+  line-height: 1.2 !important;
+  overflow: visible !important;
+  margin: 0 !important;
+}
+
+/* Academic History on computers: TSS makes every term as tall as the longest one. */
+:where(html:not([data-tssp-off])) [id*="myAcHist"] .sapUiLayoutCSSGridBoxLayoutContainer {
+  grid-auto-rows: auto !important;
+}
+
+/* ---------- GPA and transcript on Academic History (history.js) ----------
+   Drawn into TSS's own page, so it uses TSS's theme colors (UI5 CSS
+   variables), with UC San Diego navy as the fallback. */
+.tssp-ah {
+  font-family: var(--tssp-font);
+  color: var(--tssp-text);
+  background: var(--tssp-card);
+  border: 1px solid var(--tssp-line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 0 0 12px;
+  box-sizing: border-box;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.tssp-ah-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tssp-ah-gpa {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 8px;
+}
+.tssp-ah-big {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--tssp-text);
+  letter-spacing: -0.01em;
+}
+.tssp-ah-label {
+  font-weight: 600;
+  color: var(--tssp-label);
+}
+.tssp-ah-sub {
+  grid-column: 1 / -1;
+  color: var(--tssp-label);
+  font-size: 0.8125rem;
+  margin-top: 2px;
+}
+.tssp-ah > .tssp-ah-sub {
+  margin: 8px 0 4px;
+}
+.tssp-ah-btn {
+  font: inherit;
+  font-weight: 600;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid #182b49;
+  background: #182b49;
+  color: #fff;
+  cursor: pointer;
+}
+.tssp-ah-btn.tssp-ah-ghost {
+  background: transparent;
+  color: var(--tssp-link);
+  border-color: var(--tssp-line);
+}
+.tssp-ah-terms {
+  margin-top: 12px;
+  border-top: 1px solid var(--tssp-line);
+}
+.tssp-ah-term {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--tssp-line);
+}
+/* A quarter TSS leaves out of its own list, with its courses. */
+.tssp-ah-term:has(> .tssp-ah-left) {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.tssp-ah-left {
+  flex: 1 0 100%;
+  color: var(--tssp-label);
+  font-size: 0.8125rem;
+}
+.tssp-ah-term-name {
+  font-weight: 600;
+}
+.tssp-ah-term-nums {
+  color: var(--tssp-label);
+  text-align: right;
+  white-space: nowrap;
+}
+.tssp-ah-note {
+  color: var(--tssp-label);
+  font-size: 0.75rem;
+  margin: 8px 0 0;
+}
+.tssp-ah-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.tssp-ah-table th,
+.tssp-ah-table td {
+  padding: 6px 4px;
+  text-align: right;
+  border-bottom: 1px solid var(--tssp-line);
+  font-size: 0.8125rem;
+}
+.tssp-ah-table thead th {
+  color: var(--tssp-label);
+  font-weight: 600;
+  vertical-align: bottom;
+}
+.tssp-ah-table :is(th, td):first-child {
+  text-align: left;
+}
+.tssp-ah-total :is(th, td) {
+  font-weight: 700;
+}
+.tssp-ah-whatif {
+  margin-top: 10px;
+}
+.tssp-ah-whatif summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--tssp-link);
+  min-height: 32px;
+  line-height: 32px;
+}
+.tssp-ah-wirow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.tssp-ah-wirow select {
+  font: inherit;
+  min-height: 36px;
+  padding: 0 6px;
+  border-radius: 8px;
+  border: 1px solid var(--tssp-label);
+  background: var(--tssp-card);
+  color: inherit;
+}
+.tssp-ah-x {
+  font: inherit;
+  font-size: 1.25rem;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tssp-label);
+  cursor: pointer;
+}
+.tssp-ah-result {
+  font-weight: 700;
+}
+html.tssp-dark .tssp-ah-btn:not(.tssp-ah-ghost) {
+  background: #8fc5ff;
+  border-color: #8fc5ff;
+  color: #0b1a2e;
+}
+html.tssp-dark .tssp-ah-big {
+  color: #ffcd00;
+}
+@media (max-width: 480px) {
+  .tssp-ah-pts {
+    display: none;
+  }
+}
+
+/* ---------- Schedule of Classes, tidied (classes.js) ---------- */
+/* Course list: the title sits under the code, no "Title" label. */
+html.tssp-soc .sapMListTblSubCnt[data-tssp-soc="title"] {
+  display: block !important;
+  padding: 0 16px 8px !important; /* in line with the code above it */
+  text-align: left !important;
+}
+html.tssp-soc .sapMListTblSubCnt[data-tssp-soc="title"] .sapMListTblSubCntRow {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html.tssp-soc .sapMListTblSubCnt[data-tssp-soc="title"] .sapMListTblSubCntHdr {
+  display: none !important;
+}
+html.tssp-soc .sapMListTblSubCnt[data-tssp-soc="title"] .sapMListTblSubCntVal {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  color: var(--tssp-label) !important;
+}
+html.tssp-soc .sapMListTblSubCnt[data-tssp-soc="title"] .sapMListTblSubCntVal .sapMText {
+  text-align: left !important;
+  font-size: 0.875rem !important;
+}
+html.tssp-soc table[id*="YUCSD_CON_MODULEList"] tr.sapMListTblRow .sapMListTblCell:not(.sapMListTblCell + .sapMListTblCell) .sapMText {
+  font-weight: 600 !important;
+}
+@media (max-width: 640px) {
+  html.tssp-soc table[id*="YUCSD_CON_MODULEList"] tr.sapMListTblRow .sapMListTblCell .sapMText {
+    font-weight: 600 !important;
+  }
+}
+/* The list/pop-in switch in the table toolbar only rearranges the same data. */
+html.tssp-soc .sapMListHdrTBar:has(.sapMSegB) > .sapMSegB,
+html.tssp-soc .sapMListHdrTBar:has(.sapMSegB) > .sapMTBSeparator {
+  display: none !important;
+}
+
+/* Course page */
+.tssp-soc-facts {
+  padding: 4px 0 2px;
+  font-size: 0.95rem;
+  color: var(--tssp-text);
+}
+html.tssp-soc .socPkgId,
+html.tssp-soc .socSectionId {
+  display: none !important;
+}
+.tssp-soc-seats {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tssp-pos);
+}
+.tssp-soc-seats.tssp-soc-warning { color: var(--tssp-crit); }
+.tssp-soc-seats.tssp-soc-error,
+.tssp-soc-seats.tssp-soc-full { color: var(--tssp-neg); }
+/* Phones: the button to enroll takes the full width. On computers it stays TSS's, at the right of its section. */
+@media (max-width: 640px) {
+  html.tssp-soc .socPkgHeader {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    height: auto !important;
+  }
+  html.tssp-soc .socPkgHeaderMain {
+    flex: 1 1 auto !important;
+    width: auto !important;
+  }
+  html.tssp-soc .socPkgHeaderRight {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  html.tssp-soc .socPkgHeaderRight > .sapMFlexItem:has(.socRegisterBtn),
+  html.tssp-soc .socRegisterBtn {
+    width: 100% !important;
+    max-width: none !important;
+  }
+  html.tssp-soc .socRegisterBtn {
+    height: auto !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+  }
+  html.tssp-soc .socRegisterBtn > .sapMBtnInner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    border-radius: 10px !important;
+    font-size: 1rem !important;
+  }
+  html.tssp-soc .socRegisterBtn .sapMBtnContent {
+    line-height: 1.2 !important;
+  }
+}
+@media (min-width: 641px) {
+  html.tssp-soc .socPkgHeader { align-items: center !important; height: auto !important; }
+  html.tssp-soc .socEventTable .sapMLnk { white-space: normal !important; }
+  html.tssp-soc .socEventTable th[data-tssp-soc="prof"] { width: 28% !important; }
+}
+.tssp-soc-sched {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.tssp-soc-meet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  line-height: 1.35;
+}
+.tssp-soc-meet b { min-width: 4.5em; }
+.tssp-soc-place { color: var(--tssp-label); }
+.tssp-soc-exam { color: var(--tssp-label); font-size: 0.9em; }
+html.tssp-soc .sapMListTblSubCntRow[data-tssp-soc="sched"] > .sapMListTblSubCntHdr { display: none !important; }
+html.tssp-soc .sapMListTblSubCntRow[data-tssp-soc="sched"] { grid-column: 1 / -1 !important; }
+html.tssp-soc .sapMListTblSubCntRow[data-tssp-soc="sched"] > .sapMListTblSubCntVal,
+.sapMListTblSubCntVal:has(> .tssp-rmp) {
+  height: auto !important;
+  max-height: none !important;
+}
+html.tssp-soc .sapMListTblSubCntRow[data-tssp-soc="alert"] .sapMListTblSubCntVal {
+  color: var(--tssp-neg) !important;
+  font-weight: 700;
+}
+
+/* ---------- RateMyProfessors chip next to instructors (rmp.js) ---------- */
+/* TSS clips each detail under a table row at its edge; the chip is a little taller than the text. */
+.sapMListTblSubCntRow:has(.tssp-rmp) { overflow: visible !important; }
+.tssp-rmp {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: -2px 0 -4px 6px; /* no taller than the text, so rows and names stay in line */
+  padding: 1px 8px;
+  min-height: 22px;
+  border: 0;
+  border-radius: 999px;
+  font: 600 12px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  vertical-align: middle;
+  cursor: pointer;
+  background: #e8ecf1;
+  color: #3a4a5c;
+  white-space: nowrap;
+}
+/* In a form, the name can take the whole line: the chip goes beside it, not under it. */
+.sapUiForm .sapUiFormResGridCont > div:has(> .tssp-rmp) { display: flex !important; flex-wrap: wrap; align-items: center; }
+.sapUiForm .sapUiFormResGridCont > div:has(> .tssp-rmp) > .sapMText { flex: 0 1 auto; width: auto !important; }
+.sapUiForm .sapUiFormResGridCont > div:has(> .tssp-rmp) > .sapMFlexBox { flex: 0 1 auto; }
+.sapUiForm .tssp-rmp { vertical-align: top; margin-top: -3px; margin-bottom: -3px; }
+.tssp-rmp-star { color: #c69214; }
+.tssp-rmp[data-state="good"] { background: #dff3e4; color: #1c5e2f; }
+.tssp-rmp[data-state="ok"] { background: #fff3cd; color: #7a5600; }
+.tssp-rmp[data-state="bad"] { background: #fde2e1; color: #9b1c1c; }
+.tssp-rmp[data-state="none"],
+.tssp-rmp[data-state="error"] { font-weight: 500; }
+html.tssp-dark .tssp-rmp { background: #2a3440; color: #d5dde6; }
+html.tssp-dark .tssp-rmp[data-state="good"] { background: #1d3b27; color: #a6e3b5; }
+html.tssp-dark .tssp-rmp[data-state="ok"] { background: #3d3214; color: #ffd978; }
+html.tssp-dark .tssp-rmp[data-state="bad"] { background: #46201f; color: #ffb3ae; }
+@media (pointer: coarse) {
+  .tssp-rmp { min-height: 28px; padding: 2px 10px; font-size: 13px; }
+}
+
+/* Class planner: button in the home page's Upcoming Classes card, between the title and the count. */
+.tssp-plan-btn {
+  align-self: center; flex: none; margin: 0 8px; padding: 6px 14px; min-height: 36px;
+  border: 1px solid currentColor; border-radius: 999px; background: transparent;
+  color: var(--tssp-link); font: 600 14px/1.2 var(--tssp-font);
+  white-space: nowrap; cursor: pointer;
+}
+.tssp-plan-btn:hover { background: var(--tssp-hover); }
+.tssp-plan-btn:focus-visible { outline: 2px solid #ffcd00; outline-offset: 2px; }
+@media (pointer: coarse) { .tssp-plan-btn { min-height: 40px; } }
+/* My Timetable: the planner sits above TSS's calendar, which TS+ hides while the planner shows. */
+#tssp-planner { display: block; }
+.sapFDynamicPageContent:has(> #tssp-planner) { padding-top: 0 !important; }
+/* TSS's calendar sits in a box pinned over the whole page content (SAP's "fit content"), so it covered the
+   planner's switch and took its clicks. The box gets the room under the switch instead. */
+.sapFDynamicPageContent:has(> #tssp-planner):has(> .sapFDynamicPageContentFitContainer) { display: flex; flex-direction: column; }
+.sapFDynamicPageContent:has(> .sapFDynamicPageContentFitContainer) > #tssp-planner { flex: none; }
+.sapFDynamicPageContent:has(> #tssp-planner) > .sapFDynamicPageContentFitContainer { position: relative; flex: 1 1 0; min-height: 0; }
+/* Phones: title, button and count did not fit on one line; the count repeats what the card says below. */
+@media (max-width: 640px) {
+  .ovpHeaderContainer > .tssp-plan-btn { margin: 0 16px 0 auto; }
+  .ovpHeaderContainer:has(> .tssp-plan-btn) > .tssp-plan-btn ~ .sapMFlexItem { display: none !important; }
+}
+/* TSS sometimes leaves this card's title empty after going back to the home page. */
+.sapOvpCardTitle[data-tssp-title]::before { content: attr(data-tssp-title); }
+
+/* Home page profile: a slim bar with name and TSN; tapping it shows TSS's card. */
+.tssp-me { display: none; }
+html.tssp-ovpflow [data-tssp-me] .tssp-me {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 10px 16px;
+  border: 0; background: transparent; color: var(--tssp-text); text-align: left;
+  font: 14px/1.3 var(--tssp-font); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.tssp-me-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tssp-me-name { font-size: 16px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tssp-me-id { font-size: 13px; color: var(--tssp-label); }
+.tssp-me-name { color: var(--tssp-text); }
+.tssp-me-chev {
+  flex: none; width: 9px; height: 9px; margin: -5px 6px 0 0;
+  border-right: 2px solid var(--tssp-label); border-bottom: 2px solid var(--tssp-label);
+  transform: rotate(45deg); transition: transform .15s;
+}
+.tssp-me:focus-visible { outline: 2px solid #ffcd00; outline-offset: -2px; }
+html.tssp-ovpflow [data-tssp-me="open"] .tssp-me-chev { transform: rotate(-135deg); margin-top: 5px; }
+html.tssp-ovpflow [data-tssp-me="closed"] .sapOvpCardContentContainer { display: none !important; }
+html.tssp-ovpflow [data-tssp-me="open"] .tssp-me { border-bottom: 1px solid var(--tssp-line); }
+/* Open: the bar already says who you are, so the card shows just the photo, email and address. */
+html.tssp-ovpflow [data-tssp-me="open"] .sapMQuickViewCard .sapUiHLayout .sapUiHLayoutChildWrapper:not(:first-child) { display: none !important; }
+html.tssp-ovpflow [data-tssp-me="open"] .sapMQuickViewCard :is(.sapMNav, .sapMQuickViewPage) { height: auto !important; }
+
+/* My Courses: courses you are taking on top, completed ones under their own heading (courses.js sets the order). */
+ul[data-tssp-sorted] { display: flex !important; flex-direction: column !important; }
+ul[data-tssp-sorted] > li { flex: none; }
+ul[data-tssp-sorted] > li[data-tssp-done] { margin-top: 48px !important; border-top: 1px solid var(--tssp-line); }
+ul[data-tssp-sorted] > li[data-tssp-done]::before {
+  content: "Completed";
+  position: absolute;
+  top: -34px;
+  left: 22px;
+  color: var(--tssp-text);
+  font: 700 16px/20px var(--tssp-font);
+}
+@media (min-width: 641px) {
+  /* Two lines per course: name and units, then section, quarter and status. */
+  ul[data-tssp-sorted] .sapMObjLItem { min-height: 0 !important; height: auto !important; padding-top: 10px !important; padding-bottom: 10px !important; }
+  ul[data-tssp-sorted] .sapMObjLItem :is(.sapMLIBContent, .sapMObjLTopRow, .sapMObjLBottomRow) { min-height: 0 !important; height: auto !important; padding: 0 !important; }
+  ul[data-tssp-sorted] .sapMObjLNumberDiv { width: auto !important; min-width: 0 !important; }
+  ul[data-tssp-sorted] .sapMObjectNumberInner { white-space: nowrap; }
+  ul[data-tssp-sorted] :is(.sapMObjectNumberText, .sapMObjectNumberUnit) { display: inline !important; font-size: 14px !important; }
+  ul[data-tssp-sorted] .sapMObjectNumberUnit { margin-left: 4px !important; }
+  ul[data-tssp-sorted] .sapMObjLBottomRow { display: flex !important; clear: both; width: 100%; align-items: baseline; gap: 0 24px; padding-top: 4px !important; }
+  ul[data-tssp-sorted] .sapMObjLAttrRow { flex: none; width: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
+  ul[data-tssp-sorted] :is(.sapMObjLAttrDiv, .sapMObjLStatusDiv) { width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  ul[data-tssp-sorted] .sapMObjLAttrRow:has(.sapMObjLStatusDiv) { order: 9; margin-left: auto !important; display: flex !important; gap: 24px; }
+  ul[data-tssp-sorted] .sapMObjLAttrDiv[data-tssp-twice] { display: none !important; }
+}
+
+/* Enrollment page on every screen: no decorative round icon, no empty space under the fields, and the status in the size of the rest. */
+[data-tssp-enroll-page] :is(.sapUxAPObjectPageHeaderContentImageContainer, .sapUxAPObjectPageHeaderObjectImageContainer),
+[data-tssp-enroll-page] .sapUxAPObjectPageHeaderContent > .sapUiVlt:not(:has(.sapUiVltCell > *)),
+[data-tssp-fields] > .sapMFlexItem:not([data-tssp-field]):not(:has(.sapMLabel, .sapMText, .sapMObjStatus)) {
+  display: none !important;
+}
+@media (min-width: 641px) {
+  [data-tssp-enroll-page] .sapUxAPObjectPageHeaderContent { padding-top: 20px !important; }
+  [data-tssp-enroll-page] [data-tssp-fields] { flex-wrap: wrap; column-gap: 32px; }
+  [data-tssp-enroll-page] [data-tssp-fields] > [data-tssp-field][data-tssp-field] { margin: 12px 0 0 !important; }
+  [data-tssp-field] .sapMObjectStatusLarge { padding-top: 0 !important; }
+  [data-tssp-field][data-tssp-field] .sapMObjectStatusLarge .sapMObjStatusText { line-height: 32px !important; }
+  /* Values line up, and the ones you can change are boxes you click, with TSS's own arrow at the end. */
+  [data-tssp-field] > .sapMFlexItem:last-child { display: flex !important; align-items: center !important; min-height: 32px !important; height: auto !important; }
+  [data-tssp-field] [data-tssp-pick], [data-tssp-field][data-tssp-field] > [data-tssp-pick] {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 32px !important;
+    padding: 0 2px 0 10px !important;
+    margin-left: -10px !important;
+    box-sizing: border-box !important;
+    border: 1px solid color-mix(in srgb, currentColor 28%, transparent) !important;
+    border-radius: 8px !important;
+    cursor: pointer;
+  }
+  [data-tssp-field] [data-tssp-pick]:hover { background: var(--tssp-hover) !important; }
+  [data-tssp-field] [data-tssp-pick] > .sapMFlexItem { height: auto !important; }
+  [data-tssp-field] button.sapMBtnDisabled { display: none !important; }
+  button[data-tssp-enroll] { min-width: 160px !important; height: 36px !important; }
+  button[data-tssp-enroll] > .sapMBtnInner {
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    width: 100% !important; height: 32px !important; border-radius: 8px !important; font-size: 15px !important; font-weight: 700 !important;
+  }
+  [data-tssp-field] .sapMObjectStatusLarge .sapMObjStatusText { font-size: 14px !important; line-height: 1.2 !important; font-weight: 700 !important; }
+}
+
+/* Enrollment page, phones: a big "Enroll / Save", fields in two columns, tap-to-pick boxes (features/enroll.js). */
+@media (max-width: 640px) {
+  /* TSS's bottom strip is a fixed 40px: let it grow upward with the bar. */
+  [data-tssp-enroll-foot] {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  [data-tssp-enroll-bar] {
+    height: auto !important;
+    min-height: 56px !important;
+    padding: 6px 8px !important;
+    gap: 8px !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+  }
+  [data-tssp-enroll-bar] > .sapMTBSpacer {
+    display: none !important;
+  }
+  button[data-tssp-enroll] {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  button[data-tssp-enroll] > .sapMBtnInner {
+    width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-family: var(--tssp-font) !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+  }
+  button[data-tssp-enroll] .sapMBtnContent {
+    line-height: 44px !important;
+  }
+  [data-tssp-enroll-bar] > button:not([data-tssp-enroll]) {
+    height: 44px !important;
+    margin: 0 !important;
+  }
+  [data-tssp-enroll-bar] > button:not([data-tssp-enroll]) > .sapMBtnInner {
+    height: 44px !important;
+    min-width: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  [data-tssp-enroll-page] .sapUxAPObjectPageHeaderContentItem {
+    width: 100% !important;
+  }
+  [data-tssp-fields] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 14px 12px !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 8px 0 4px !important;
+  }
+  /* Two classes beat TSS's own margin class, which comes after this file. */
+  [data-tssp-fields] > [data-tssp-field] {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    width: auto !important;
+  }
+  [data-tssp-field][data-tssp-wide] {
+    grid-column: 1 / -1 !important;
+  }
+  [data-tssp-field] .sapMLabel {
+    font-size: 12px !important;
+    height: auto !important;
+    line-height: 1.4 !important;
+  }
+  [data-tssp-field] .sapMFlexItem {
+    height: auto !important;
+  }
+  [data-tssp-field] .sapMObjStatusText {
+    font-size: 15px !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+  }
+  /* What you can change: a box you tap to pick, with TSS's own arrow at its end. */
+  [data-tssp-pick] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    margin-top: 4px !important;
+    padding: 2px 4px 2px 12px !important;
+    box-sizing: border-box !important;
+    border: 1px solid color-mix(in srgb, currentColor 28%, transparent) !important;
+    border-radius: 10px !important;
+    background: color-mix(in srgb, currentColor 6%, transparent) !important;
+    cursor: pointer;
+  }
+  [data-tssp-pick] * {
+    text-shadow: none !important;
+  }
+  [data-tssp-pick]:active {
+    background: color-mix(in srgb, currentColor 14%, transparent) !important;
+  }
+  [data-tssp-field] button.sapMBtnDisabled {
+    display: none !important;
+  }
+}
+
+/* Pass enroll (pass.js): the home page card with an Enroll button per saved class,
+   and "Add to pass" on a class's enrollment page. Shaped like TSS's own
+   cards and buttons; the Enroll button is TSS's emphasized navy. */
+html { --tssp-pass-btn: #27367b; --tssp-pass-btn-text: #fff; }
+html.tssp-dark, html.sapUiTheme-sap_horizon_dark, html.sapUiTheme-sap_horizon_hcb { --tssp-pass-btn: #4db1ff; --tssp-pass-btn-text: #1d232a; }
+.tssp-pass-card {
+  box-sizing: border-box; margin: 8px; padding: 12px 16px 2px; border-radius: 16px;
+  background: var(--tssp-card); color: var(--tssp-text); font: 14px/1.35 var(--tssp-font);
+  box-shadow: 0 0 2px rgba(34, 53, 72, .15), 0 2px 8px rgba(34, 53, 72, .15);
+}
+/* TSS centers and keeps on one line what is around the card: none of that inside it. */
+.tssp-pass-card, .tssp-pass-card * { text-align: left; white-space: normal; letter-spacing: normal; }
+html.tssp-dark .tssp-pass-card { box-shadow: 0 0 0 1px rgba(255, 255, 255, .1); }
+html.tssp-ovpflow .sapUshellEasyScanLayoutInner > .tssp-pass-card { order: -1; }
+.tssp-pass-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; padding-bottom: 8px; }
+.tssp-pass-title { font-size: 16px; font-weight: 700; }
+.tssp-pass-sub { color: var(--tssp-label); font-size: 12px; }
+.tssp-pass-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; align-items: center;
+  padding: 10px 0; border-top: 1px solid var(--tssp-line);
+}
+.tssp-pass-info { min-width: 0; }
+.tssp-pass-code { font-weight: 700; font-size: 14px; }
+.tssp-pass-meta { font-weight: 400; color: var(--tssp-label); }
+.tssp-pass-name {
+  font-size: 13px; color: var(--tssp-text); overflow: hidden; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
+.tssp-pass-said, .tssp-pass-blocked, .tssp-pass-links { grid-column: 1 / -1; }
+.tssp-pass-blocked { font-size: 13px; color: var(--tssp-crit); overflow-wrap: anywhere; }
+.tssp-pass-said { font-size: 13px; color: var(--tssp-neg); overflow-wrap: anywhere; }
+.tssp-pass-row[data-state="full"] .tssp-pass-said { color: var(--tssp-crit); }
+.tssp-pass-row:is([data-state="enrolled"], [data-state="waitlisted"], [data-state="done"]) .tssp-pass-said { color: var(--tssp-pos); }
+.tssp-pass-links { display: flex; gap: 16px; margin-top: -2px; }
+.tssp-pass-links:empty { display: none; }
+.tssp-pass-link {
+  padding: 2px 0; border: 0; background: none; color: var(--tssp-link);
+  font: 600 13px var(--tssp-font); cursor: pointer;
+}
+.tssp-pass-go {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 96px; height: 40px; padding: 0 14px; border: 0; border-radius: 8px;
+  background: var(--tssp-pass-btn); color: var(--tssp-pass-btn-text);
+  font: 700 15px var(--tssp-font); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.tssp-pass-go:disabled { cursor: default; opacity: .75; }
+.tssp-pass-row:is([data-state="enrolled"], [data-state="waitlisted"], [data-state="done"]) .tssp-pass-go {
+  background: transparent; color: var(--tssp-pos); box-shadow: inset 0 0 0 2px currentColor; opacity: 1;
+}
+.tssp-pass-spin {
+  width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent;
+  animation: tssp-pass-spin .8s linear infinite;
+}
+@keyframes tssp-pass-spin { to { transform: rotate(360deg); } }
+.tssp-pass-frame {
+  position: fixed !important; left: -10000px !important; top: 0 !important; width: 400px !important; height: 800px !important;
+  border: 0 !important; opacity: 0 !important; pointer-events: none !important;
+}
+.tssp-pass-save {
+  clear: both; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 12px 0 4px;
+  color: var(--tssp-text); font: 14px/1.35 var(--tssp-font);
+}
+.tssp-pass-savebtn {
+  min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--tssp-pass-btn);
+  background: transparent; color: var(--tssp-pass-btn); font: 700 15px var(--tssp-font); cursor: pointer;
+}
+html.tssp-dark .tssp-pass-savebtn { border-color: var(--tssp-link); color: var(--tssp-link); }
+.tssp-pass-saved { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--tssp-pos); }
+.tssp-pass-tick { width: 6px; height: 11px; margin: 0 3px 3px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.tssp-pass-note { flex-basis: 100%; color: var(--tssp-label); font-size: 13px; }
+
+/* ---------- High contrast (theme.js) ----------
+   SAP's high contrast themes are black and white with a line around everything you can
+   press. What TS+ adds follows that, in place of its soft tints. */
+html.tssp-contrast.tssp-triton #shell-header :is(.sapUshellShellHeadItm, .sapUshellShellIco, .sapUshellAppTitle, .sapUshellShellHeadItmCntnt, .sapUshellHeadTitle) {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html.tssp-contrast.tssp-ovpdesk .sapUshellEasyScanLayoutInner {
+  box-shadow: 0 0 0 2px var(--tssp-line) !important;
+}
+html.tssp-contrast .sapOvpBaseCard :is(.sapUiCalWH, .sapUiCalHead button) {
+  border-color: transparent !important;
+  background: transparent !important;
+}
+html.tssp-contrast.tssp-cal .sapOvpBaseCard .sapUiCalItem:not(.sapUiCalItemSel) .sapUiCalItemText {
+  color: var(--tssp-text) !important;
+}
+html.tssp-contrast.tssp-cal .sapOvpBaseCard .sapUiCalItemOtherMonth .sapUiCalItemText {
+  opacity: 0.6;
+}
+html.tssp-contrast.tssp-cal .sapOvpBaseCard .sapUiCalItemNow .sapUiCalItemText {
+  box-shadow: inset 0 0 0 2px var(--tssp-text) !important;
+}
+html.tssp-contrast.tssp-cal .sapOvpBaseCard .sapUiCalItemSel .sapUiCalItemText {
+  background: var(--tssp-text) !important;
+  color: var(--tssp-card) !important;
+}
+html.tssp-contrast .tssp-rmp.tssp-rmp[data-state] {
+  background: var(--tssp-card);
+  color: var(--tssp-text);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+html.tssp-contrast .tssp-rmp-star { color: inherit; }
+html.tssp-contrast .tssp-filter-toggle.tssp-filter-toggle { color: var(--tssp-text); }
+html.tssp-contrast .tssp-ah-btn:not(.tssp-ah-ghost) {
+  background: var(--tssp-text);
+  border-color: var(--tssp-text);
+  color: var(--tssp-card);
+}
+html.tssp-contrast .tssp-ah-big { color: var(--tssp-text); }
+html.tssp-contrast { --tssp-pass-btn: var(--tssp-text); --tssp-pass-btn-text: var(--tssp-card); }
+html.tssp-contrast .tssp-pass-savebtn { border-color: currentColor; color: var(--tssp-text); }
+/* A field you can change is one box, not a box with a boxed arrow in it. */
+html.tssp-contrast [data-tssp-field][data-tssp-field] [data-tssp-pick], html.tssp-contrast [data-tssp-pick] { border-color: currentColor !important; }
+html.tssp-contrast [data-tssp-pick] .sapMBtnInner {
+  border-color: transparent !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* My Home showing in place of the page the address names (stuck.js): out of sight while TS+ gets the right one. */
+/* The home page while TSS builds it (home.js): bare lists for half a second, then "No modules booked" until your classes are there. */
+html.tssp-homewait .sapUshellEasyScanLayout { opacity: 0 !important; }
+html.tssp-appgrid .sapUshellEasyScanLayout { transition: opacity 0.12s; }
+html.tssp-homefill .sapOvpBaseCard:has([id*="idBookModuleView"]) :is(.sapOvpCardContentContainer, .ovpHeaderContainer) { visibility: hidden !important; }
+
+html.tssp-wrongpage [id$="homeApp-component---myhome"] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

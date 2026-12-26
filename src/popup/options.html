@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TS+ settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="full">
+  <header>
+    <div class="brand"><span class="logo">TS+</span><span>TSS Plus</span></div>
+    <a class="open-tss" href="https://sis.ucsd.edu/" target="_blank" rel="noopener">Open TSS ↗</a>
+  </header>
+
+  <section id="off" class="access" hidden>
+    <b>TS+ is off</b>
+    <span>See what it does with your information, then turn it on.</span>
+    <button id="welcome" type="button">Continue</button>
+  </section>
+
+  <section id="access" class="access" hidden>
+    <b>TS+ needs access to TSS</b>
+    <span>Allow it to run on tss.ucsd.edu and sis.ucsd.edu.</span>
+    <button id="grant" type="button">Allow access</button>
+  </section>
+
+  <section id="ratings" class="access" hidden>
+    <b>RateMyProfessors ratings</b>
+    <span>Shows each instructor's RateMyProfessors rating next to their name in TSS, with reviews a tap away. To look them up, TS+ sends the instructor names on the page to ratemyprofessors.com, and nothing else. Your browser is not letting TS+ reach that site yet.</span>
+    <button id="allow-ratings" type="button">Allow ratings</button>
+    <span id="ratings-state" class="hint"></span>
+  </section>
+
+  <main id="settings"></main>
+
+  <footer>
+    <span>Unofficial. Not made, approved or supported by the university or SAP.</span>
+    <a id="full" href="#">Open in a tab</a>
+  </footer>
+  <script src="../shared/settings.js"></script>
+  <script src="../shared/settings-ui.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

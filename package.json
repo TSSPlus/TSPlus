@@ -1,0 +1,11 @@
+{
+  "name": "tss-plus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unofficial browser extension for TSS (tss.ucsd.edu). Not affiliated with the university.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint:firefox": "npx web-ext lint --source-dir dist/firefox"
+  },
+  "license": "MIT"
+}

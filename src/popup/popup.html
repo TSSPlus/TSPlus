@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TS+ settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo">TS+</span><span>TSS Plus</span></div>
+    <a class="open-tss" href="https://sis.ucsd.edu/" target="_blank" rel="noopener">Open TSS ↗</a>
+  </header>
+
+  <section id="off" class="access" hidden>
+    <b>TS+ is off</b>
+    <span>See what it does with your information, then turn it on.</span>
+    <button id="welcome" type="button">Continue</button>
+  </section>
+
+  <section id="access" class="access" hidden>
+    <b>TS+ needs access to TSS</b>
+    <span>Allow it to run on tss.ucsd.edu and sis.ucsd.edu.</span>
+    <button id="grant" type="button">Allow access</button>
+  </section>
+
+  <main id="settings"></main>
+
+  <footer>
+    <span>Unofficial. Not made, approved or supported by the university or SAP.</span>
+    <a id="full" href="#">Open in a tab</a>
+  </footer>
+  <script src="../shared/settings.js"></script>
+  <script src="../shared/settings-ui.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

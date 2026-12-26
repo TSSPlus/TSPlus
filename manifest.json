@@ -1,0 +1,92 @@
+{
+  "manifest_version": 3,
+  "name": "TS+ (TSS Plus)",
+  "short_name": "TS+",
+  "version": "1.0.0",
+  "minimum_chrome_version": "111",
+  "description": "Unofficial add-on for TSS (tss.ucsd.edu): class planner, GPA, themes and quicker enrollment. Not affiliated with the university.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "TS+",
+    "default_popup": "src/popup/popup.html"
+  },
+  "options_ui": {
+    "page": "src/popup/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://tss.ucsd.edu/*",
+    "https://sis.ucsd.edu/*",
+    "https://www.ratemyprofessors.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://tss.ucsd.edu/*",
+        "https://sis.ucsd.edu/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "css": [
+        "src/content/page.css"
+      ],
+      "js": [
+        "src/shared/settings.js",
+        "src/shared/settings-ui.js",
+        "src/shared/parse.js",
+        "src/shared/pdf.js",
+        "src/shared/transcript.js",
+        "src/content/core.js",
+        "src/content/ui-styles.js",
+        "src/content/features/theme.js",
+        "src/content/features/course-code.js",
+        "src/content/features/maintenance.js",
+        "src/content/features/session.js",
+        "src/content/features/watchdog.js",
+        "src/content/features/stuck.js",
+        "src/content/features/terms.js",
+        "src/content/features/planner.js",
+        "src/content/features/history.js",
+        "src/content/features/classes.js",
+        "src/content/features/schedule.js",
+        "src/content/features/enroll.js",
+        "src/content/features/back.js",
+        "src/content/features/pass.js",
+        "src/content/features/rmp.js",
+        "src/content/features/courses.js",
+        "src/content/features/home.js",
+        "src/content/features/phone.js",
+        "src/content/features/calendar.js",
+        "src/content/features/snapshot.js",
+        "src/content/features/palette.js",
+        "src/content/features/header.js",
+        "src/content/main.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://tss.ucsd.edu/*",
+        "https://sis.ucsd.edu/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN",
+      "js": [
+        "src/content/main-world.js"
+      ]
+    }
+  ]
+}

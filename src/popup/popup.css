@@ -1,0 +1,45 @@
+:root {
+  --navy: #182b49; --blue: #00629b; --gold: #ffcd00;
+  --bg: #fff; --bg-2: #f4f6f9; --fg: #1d2433; --fg-2: #5a6478; --line: #e1e5ec;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1b2230; --bg-2: #232b3b; --fg: #e7ebf3; --fg-2: #a3adc2; --line: #364154; --blue: #4fb3e8; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; width: 380px; font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); }
+body.full { width: auto; max-width: 720px; margin: 0 auto; padding-bottom: 40px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
+.brand { display: flex; gap: 8px; align-items: baseline; font-weight: 600; }
+.logo { color: var(--gold); font-weight: 800; font-size: 16px; letter-spacing: -.5px; }
+.open-tss { color: #fff; text-decoration: none; font-size: 12px; border: 1px solid rgba(255,255,255,.35); padding: 4px 10px; border-radius: 999px; }
+.open-tss:hover { background: rgba(255,255,255,.1); }
+footer { display: flex; justify-content: space-between; padding: 8px 14px 12px; color: var(--fg-2); font-size: 11px; }
+footer a { color: var(--blue); }
+body.full footer a#full { display: none; }
+
+.access { display: flex; flex-direction: column; gap: 6px; margin: 10px 14px 0; padding: 12px; border-radius: 10px; background: #fff4cc; color: #4a3b00; border: 1px solid #f0d878; }
+.access button { align-self: flex-start; font: inherit; font-weight: 600; background: var(--navy); color: #fff; border: 0; border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+[hidden] { display: none !important; }
+.hint { font-size: 11.5px; }
+
+/* Phones: Firefox for Android opens the popup as a full page. */
+@media (max-width: 520px) {
+  body { width: auto; }
+}
+
+/* The welcome page. */
+.welcome { font-size: 15px; }
+.welcome main { padding: 8px 20px 4px; outline: none; }
+.welcome h1 { font-size: 24px; line-height: 1.25; margin: 20px 0 8px; }
+.welcome dl { margin: 18px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); padding: 4px 16px 14px; }
+.welcome dt { font-weight: 700; margin-top: 12px; }
+.welcome dd { margin: 2px 0 0; color: var(--fg-2); }
+.welcome main a:not(.yes) { color: var(--blue); }
+.answer { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 12px; }
+.answer button, .answer a { font: inherit; font-weight: 600; text-decoration: none; padding: 11px 20px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
+.answer .yes { background: var(--navy); border-color: var(--navy); color: #fff; }
+@media (prefers-color-scheme: dark) { .answer .yes { background: var(--blue); border-color: var(--blue); color: #10202e; } }
+.answer :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.welcome .hint { font-size: 13px; color: var(--fg-2); }
+.welcome footer { padding: 8px 20px 12px; }
